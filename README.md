@@ -15,4 +15,6 @@ dotnet ef database update
 dotnet run
 ```
 5. 
+```powershell
 http://localhost:5214
+```
