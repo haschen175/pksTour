@@ -1,0 +1,38 @@
+@model IEnumerable<TouristGuide.Models.Attraction>
+
+@{
+    ViewData["Title"] = "Достопримечательности";
+}
+
+<a asp-action="Index" asp-controller="Cities" class="back-link">← Все города</a>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Путеводитель</p>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="attraction-grid">
+            @foreach (var attraction in Model)
+            {
+                <article class="guide-card compact-card">
+                    <a asp-action="Details" asp-route-id="@attraction.AttractionId" class="card-image-link" aria-label="Открыть @attraction.Name">
+                        <img src="@attraction.PhotoUrl" class="card-image" alt="@attraction.Name" onerror="this.onerror=null;this.src='/images/photo-placeholder.svg';">
+                    </a>
+                    <div class="card-content">
+                        <p class="eyebrow">@attraction.City?.Name</p>
+                        <h2>@attraction.Name</h2>
+                        <p>@attraction.Description</p>
+                        <a asp-action="Details" asp-route-id="@attraction.AttractionId" class="details-link">Подробнее →</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">Достопримечательности не найдены.</div>
+    }
+</section>

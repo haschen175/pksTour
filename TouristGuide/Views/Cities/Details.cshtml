@@ -1,0 +1,65 @@
+@model TouristGuide.Models.City
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a asp-action="Index" class="back-link">← Все города</a>
+
+<section class="detail-hero">
+    <img src="@Model.PhotoUrl" class="detail-photo" alt="@Model.Name" onerror="this.onerror=null;this.src='/images/photo-placeholder.svg';">
+    <div class="detail-info">
+        <p class="eyebrow">@Model.Region</p>
+        <h1>@Model.Name</h1>
+        <p class="population">Население: @Model.Population.ToString("N0") человек</p>
+        @if (!string.IsNullOrEmpty(Model.FullDescription))
+        {
+            <p>@Model.FullDescription</p>
+        }
+    </div>
+</section>
+
+<section class="content-layout">
+    <article class="info-card">
+        <h2>История</h2>
+        <p>@Model.History</p>
+    </article>
+
+    @if (!string.IsNullOrEmpty(Model.CoatOfArmsUrl))
+    {
+        <aside class="info-card coat-card">
+            <h2>Герб</h2>
+            <img src="@Model.CoatOfArmsUrl" alt="Герб @Model.Name" onerror="this.style.display='none';">
+        </aside>
+    }
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Маршрут</p>
+        <h2>Достопримечательности города</h2>
+    </div>
+
+    @if (Model.Attractions != null && Model.Attractions.Count > 0)
+    {
+        <div class="attraction-grid">
+            @foreach (var attraction in Model.Attractions)
+            {
+                <article class="guide-card compact-card">
+                    <a asp-controller="Attractions" asp-action="Details" asp-route-id="@attraction.AttractionId" class="card-image-link" aria-label="Открыть достопримечательность @attraction.Name">
+                        <img src="@attraction.PhotoUrl" class="card-image" alt="@attraction.Name" onerror="this.onerror=null;this.src='/images/photo-placeholder.svg';">
+                    </a>
+                    <div class="card-content">
+                        <h3>@attraction.Name</h3>
+                        <p>@attraction.Description</p>
+                        <a asp-controller="Attractions" asp-action="Details" asp-route-id="@attraction.AttractionId" class="details-link">Подробнее →</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">Для этого города пока нет достопримечательностей.</div>
+    }
+</section>

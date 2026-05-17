@@ -1,0 +1,46 @@
+@model IEnumerable<TouristGuide.Models.City>
+
+@{
+    ViewData["Title"] = "Туристический путеводитель";
+}
+
+<section class="hero">
+    <p class="eyebrow">Города России</p>
+    <h1>@ViewData["Title"]</h1>
+    <p class="hero-text">Выберите город, чтобы посмотреть историю, герб и главные достопримечательности.</p>
+
+    <form asp-action="Index" method="get" class="search-panel">
+        <input type="text" name="searchString" class="form-control" placeholder="Поиск по названию города..." value="@ViewData["currentFilter"]" />
+        <button class="btn btn-primary" type="submit">Поиск</button>
+        <a class="btn btn-secondary clear-button" asp-action="Index">Очистить</a>
+    </form>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        Города не найдены. Попробуйте изменить поисковый запрос.
+    </div>
+}
+else
+{
+    <section class="city-grid">
+        @foreach (var city in Model)
+        {
+            <article class="guide-card">
+                <a asp-action="Details" asp-route-id="@city.CityId" class="card-image-link" aria-label="Открыть город @city.Name">
+                    <img src="@city.PhotoUrl" class="card-image" alt="@city.Name" onerror="this.onerror=null;this.src='/images/photo-placeholder.svg';">
+                </a>
+                <div class="card-content">
+                    <h2>@city.Name</h2>
+                    <div class="meta-list">
+                        <span><strong>Регион:</strong> @city.Region</span>
+                        <span><strong>Население:</strong> @city.Population.ToString("N0")</span>
+                    </div>
+                    <p>@city.ShortDescription</p>
+                    <a asp-action="Details" asp-route-id="@city.CityId" class="details-link">Подробнее →</a>
+                </div>
+            </article>
+        }
+    </section>
+}

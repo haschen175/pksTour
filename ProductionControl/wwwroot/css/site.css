@@ -1,0 +1,238 @@
+﻿:root {
+  --bg: #1f1f1f;
+  --panel: #292929;
+  --panel-2: #303030;
+  --line: #464646;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --danger: #a85b5b;
+  --ok: #6f8d6a;
+  --warn: #b59a58;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.page-shell {
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.panel {
+  margin-bottom: 20px;
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 400;
+}
+
+.hero p, .muted, p { color: var(--muted); }
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #383838;
+  border-left: 4px solid #777;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.table-wrap { overflow-x: auto; }
+
+.table-dark-simple {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.table-dark-simple th,
+.table-dark-simple td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table-dark-simple th {
+  color: #ddd;
+  font-weight: 700;
+  background: var(--panel-2);
+}
+
+.low-stock td { background: rgba(168, 91, 91, .16); }
+
+input, select, textarea {
+  min-height: 40px;
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--text);
+  background: #242424;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+input:focus, select:focus {
+  outline: 1px solid #777;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  color: var(--text);
+  background: #4a4a4a;
+  border: 1px solid #5b5b5b;
+  border-radius: 2px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover { color: var(--text); background: #5a5a5a; }
+.btn.secondary { background: #363636; }
+.btn-small { min-height: 34px; padding: 6px 10px; font-size: .9rem; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.product-form { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 220px auto auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.inline-form, .actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline-form input { width: 90px; }
+.inline-form.wide input { width: 100px; }
+.inline-form.wide select { width: 130px; }
+.actions form { margin: 0; }
+
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  background: #3b3b3b;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.status.active, .status.inprogress, .status.completed { border-color: var(--ok); }
+.status.pending { border-color: var(--warn); }
+.status.stopped, .status.cancelled { border-color: var(--danger); }
+
+.line-list {
+  display: grid;
+  gap: 12px;
+}
+
+.line-card {
+  padding: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.line-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.progress-line {
+  height: 12px;
+  margin: 10px 0;
+  background: #202020;
+  border: 1px solid var(--line);
+}
+
+.progress-line span {
+  display: block;
+  height: 100%;
+  background: #777;
+}
+
+.schedule {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1fr 190px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  .grid.two, .form-grid, .product-form, .filter-row, .schedule-row {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-head, .line-title, .inline-form, .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inline-form input, .inline-form.wide input, .inline-form.wide select {
+    width: 100%;
+  }
+}
